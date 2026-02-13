@@ -1,73 +1,58 @@
-# Welcome to your Lovable project
+# Heart Key 💝
 
-## Project info
+A beautiful Valentine's Day web app that reveals personalized love messages through secret codes.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## What is Heart Key?
 
-## How can I edit this code?
+Heart Key is an intimate, animated experience where someone special can enter a unique code to unlock a heartfelt message written just for them. Perfect for Valentine's Day surprises or any moment you want to make someone feel loved.
 
-There are several ways of editing your application.
+### Features
 
-**Use Lovable**
+- **Secret Code System** - Each recipient has a unique code to unlock their message
+- **Typewriter Effect** - Messages reveal character by character for emotional impact
+- **Floating Hearts Animation** - Beautiful ambient hearts float across the screen
+- **Private & Community Messages** - Support for individual or group messages
+- **Responsive Design** - Works beautifully on all devices
+- **Glassmorphism UI** - Modern, elegant design with frosted glass effects
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **React 18** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool & dev server
+- **Tailwind CSS** - Styling
+- **Framer Motion** - Animations
+- **shadcn/ui** - UI components
 
-**Use your preferred IDE**
+## Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+```bash
+# Install dependencies
+npm install
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
+
+# Build for production
+npm run build
+
+# Run tests
+npm test
 ```
 
-**Edit a file directly in GitHub**
+## Adding Love Codes
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Edit `src/data/codes.json` to add new codes:
 
-**Use GitHub Codespaces**
+```json
+{
+  "code": "YOURCODE123",
+  "recipient_name": "Their Name",
+  "message": "Your heartfelt message here...",
+  "type": "private"
+}
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## License
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+MIT

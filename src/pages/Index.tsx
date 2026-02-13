@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import CodeInput from "@/components/CodeInput";
 import MessageReveal from "@/components/MessageReveal";
 import FloatingHearts from "@/components/FloatingHearts";
-import codes from "@/data/codes.json";
+import Sparkles from "@/components/Sparkles";
+import MusicToggle from "@/components/MusicToggle";
 
 interface CodeEntry {
   code: string;
@@ -13,12 +15,51 @@ interface CodeEntry {
 }
 
 const Index = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [codes, setCodes] = useState<CodeEntry[]>([]);
   const [matched, setMatched] = useState<CodeEntry | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showReveal, setShowReveal] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Fetch codes on mount
+  useEffect(() => {
+    const fetchCodes = async () => {
+      try {
+        const res = await fetch("/api/codes");
+        const data = await res.json();
+        setCodes(data);
+      } catch (err) {
+        // Fallback to static import if API fails
+        const staticCodes = await import("@/data/codes.json");
+        setCodes(staticCodes.default);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchCodes();
+  }, []);
+
+  // Check for code in URL params
+  useEffect(() => {
+    if (isLoading || codes.length === 0) return;
+    
+    const codeParam = searchParams.get("code");
+    if (codeParam) {
+      const found = codes.find(
+        (entry) => entry.code.toUpperCase() === codeParam.toUpperCase()
+      );
+      if (found) {
+        setMatched(found);
+        setShowReveal(true);
+        // Clear the URL param after using it
+        setSearchParams({});
+      }
+    }
+  }, [codes, isLoading, searchParams, setSearchParams]);
 
   const handleCodeSubmit = (code: string) => {
-    const found = (codes as CodeEntry[]).find(
+    const found = codes.find(
       (entry) => entry.code.toUpperCase() === code
     );
 
@@ -38,6 +79,8 @@ const Index = () => {
 
   return (
     <div className="lovecode-gradient-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+      <MusicToggle />
+      <Sparkles />
       <FloatingHearts />
 
       <AnimatePresence mode="wait">
