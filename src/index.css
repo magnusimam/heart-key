@@ -1,96 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 330 100% 8%;
+    --foreground: 330 20% 92%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 330 30% 12%;
+    --card-foreground: 330 20% 92%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 330 30% 12%;
+    --popover-foreground: 330 20% 92%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 330 60% 65%;
+    --primary-foreground: 330 100% 8%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 270 40% 30%;
+    --secondary-foreground: 270 20% 90%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 330 20% 18%;
+    --muted-foreground: 330 15% 60%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 330 50% 50%;
+    --accent-foreground: 330 20% 95%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 330 20% 20%;
+    --input: 330 20% 20%;
+    --ring: 330 60% 65%;
 
-    --radius: 0.5rem;
+    --radius: 1.25rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* LoveCode custom tokens */
+    --gradient-wine: 330 100% 15%;
+    --gradient-plum: 270 60% 37%;
+    --gradient-midnight: 240 60% 11%;
+    --glass-bg: 0 0% 100%;
+    --glass-border: 0 0% 100%;
+    --glow-pink: 330 80% 70%;
+    --error-soft: 330 40% 60%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
   }
 }
 
@@ -101,5 +57,117 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .lovecode-gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-wine)) 0%,
+      hsl(var(--gradient-plum)) 50%,
+      hsl(var(--gradient-midnight)) 100%
+    );
+    background-size: 400% 400%;
+    animation: gradient-breathe 12s ease-in-out infinite;
+  }
+
+  .glass-card {
+    background: hsla(var(--glass-bg) / 0.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsla(var(--glass-border) / 0.12);
+    box-shadow:
+      0 8px 32px hsla(var(--gradient-wine) / 0.3),
+      inset 0 1px 0 hsla(var(--glass-border) / 0.1);
+    border-radius: var(--radius);
+  }
+
+  .glow-input {
+    background: hsla(var(--glass-bg) / 0.06);
+    border: 1px solid hsla(var(--glass-border) / 0.15);
+    border-radius: calc(var(--radius) - 4px);
+    transition: all 0.3s ease;
+  }
+
+  .glow-input:focus {
+    border-color: hsla(var(--glow-pink) / 0.5);
+    box-shadow: 0 0 20px hsla(var(--glow-pink) / 0.15);
+    outline: none;
+  }
+
+  .btn-unlock {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    color: hsl(var(--foreground));
+    border: none;
+    border-radius: calc(var(--radius) - 4px);
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-unlock::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, hsla(var(--glow-pink) / 0.4), transparent);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .btn-unlock:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px hsla(var(--glow-pink) / 0.3);
+  }
+
+  .btn-unlock:hover::before {
+    opacity: 1;
+  }
+
+  .btn-unlock:active {
+    transform: scale(0.98);
+  }
+
+  .btn-unlock:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+@keyframes gradient-breathe {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.25;
+    transform: translateY(90vh) scale(0.8);
+  }
+  90% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
   }
 }
