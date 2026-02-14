@@ -8,10 +8,10 @@ interface CodeEntry {
   type: "private" | "community";
 }
 
-// Initialize Redis client
+// Initialize Redis using Vercel KV env vars (with storage_ prefix from integration)
 const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL!,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+  url: process.env.storage_KV_REST_API_URL || process.env.KV_REST_API_URL!,
+  token: process.env.storage_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN!,
 });
 
 const CODES_KEY = "heart-key:codes";
