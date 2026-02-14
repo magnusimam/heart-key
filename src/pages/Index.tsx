@@ -6,6 +6,7 @@ import MessageReveal from "@/components/MessageReveal";
 import FloatingHearts from "@/components/FloatingHearts";
 import Sparkles from "@/components/Sparkles";
 import MusicToggle from "@/components/MusicToggle";
+import Footer from "@/components/Footer";
 
 interface CodeEntry {
   code: string;
@@ -100,6 +101,7 @@ const Index = () => {
           />
         ) : null}
       </AnimatePresence>
+      <Footer />
     </div>
   );
 };

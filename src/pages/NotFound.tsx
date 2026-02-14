@@ -1,5 +1,7 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
+import { Heart } from "lucide-react";
+import Footer from "@/components/Footer";
 
 const NotFound = () => {
   const location = useLocation();
@@ -9,14 +11,19 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
+    <div className="lovecode-gradient-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+      <div className="glass-card p-10 text-center max-w-md">
+        <Heart className="w-12 h-12 mx-auto text-primary/50 mb-4" />
+        <h1 className="font-display text-5xl font-light text-foreground mb-4">404</h1>
+        <p className="text-muted-foreground mb-6">This page doesn't exist... but love does!</p>
+        <Link 
+          to="/" 
+          className="btn-unlock inline-block px-6 py-3 cursor-pointer"
+        >
+          Go Home
+        </Link>
       </div>
+      <Footer />
     </div>
   );
 };

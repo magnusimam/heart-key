@@ -4,6 +4,7 @@ import { Heart, Copy, Check, ArrowLeft, Sparkles, Send } from "lucide-react";
 import { Link } from "react-router-dom";
 import FloatingHearts from "@/components/FloatingHearts";
 import SparklesComponent from "@/components/Sparkles";
+import Footer from "@/components/Footer";
 
 const Create = () => {
   const [step, setStep] = useState<"form" | "success">("form");
@@ -272,6 +273,7 @@ const Create = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      <Footer />
     </div>
   );
 };

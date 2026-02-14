@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Check, Plus, Trash2, ArrowLeft, RefreshCw } from "lucide-react";
 import { Link } from "react-router-dom";
+import Footer from "@/components/Footer";
 
 interface CodeEntry {
   code: string;
@@ -318,6 +319,7 @@ const Admin = () => {
           )}
         </motion.div>
       </div>
+      <Footer />
     </div>
   );
 };
