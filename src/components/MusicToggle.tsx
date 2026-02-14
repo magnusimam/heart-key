@@ -10,7 +10,8 @@ const AUDIO_SOURCES = [
 const MusicToggle = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [showHint, setShowHint] = useState(true);
+  const [showHint, setShowHint] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sourceIndex = useRef(0);
 
@@ -22,7 +23,7 @@ const MusicToggle = () => {
 
     const tryLoadAudio = () => {
       if (sourceIndex.current >= AUDIO_SOURCES.length) {
-        setIsLoaded(true); // Enable button anyway
+        setIsLoaded(true);
         return;
       }
       audio.src = AUDIO_SOURCES[sourceIndex.current];
@@ -31,6 +32,16 @@ const MusicToggle = () => {
 
     audio.addEventListener("canplaythrough", () => {
       setIsLoaded(true);
+      // Try to auto-play once loaded
+      audio.play()
+        .then(() => {
+          setIsPlaying(true);
+          setHasInteracted(true);
+        })
+        .catch(() => {
+          // Autoplay blocked - show hint and wait for user interaction
+          setShowHint(true);
+        });
     });
 
     audio.addEventListener("error", () => {
@@ -40,24 +51,50 @@ const MusicToggle = () => {
 
     tryLoadAudio();
 
-    // Hide hint after 5 seconds
-    const timer = setTimeout(() => setShowHint(false), 5000);
+    // Auto-play on first user interaction with the page
+    const handleFirstInteraction = () => {
+      if (audioRef.current && !hasInteracted) {
+        audioRef.current.play()
+          .then(() => {
+            setIsPlaying(true);
+            setHasInteracted(true);
+            setShowHint(false);
+          })
+          .catch(console.error);
+      }
+      // Remove listeners after first interaction
+      document.removeEventListener("click", handleFirstInteraction);
+      document.removeEventListener("touchstart", handleFirstInteraction);
+      document.removeEventListener("keydown", handleFirstInteraction);
+    };
+
+    document.addEventListener("click", handleFirstInteraction);
+    document.addEventListener("touchstart", handleFirstInteraction);
+    document.addEventListener("keydown", handleFirstInteraction);
+
+    // Hide hint after 8 seconds
+    const timer = setTimeout(() => setShowHint(false), 8000);
 
     return () => {
       clearTimeout(timer);
+      document.removeEventListener("click", handleFirstInteraction);
+      document.removeEventListener("touchstart", handleFirstInteraction);
+      document.removeEventListener("keydown", handleFirstInteraction);
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
       }
     };
-  }, []);
+  }, [hasInteracted]);
 
   const toggleMusic = () => {
     if (!audioRef.current) return;
     setShowHint(false);
+    setHasInteracted(true);
 
     if (isPlaying) {
       audioRef.current.pause();
+      setIsPlaying(false);
     } else {
       audioRef.current.play().catch(() => {
         // Try next source on play failure
@@ -67,8 +104,8 @@ const MusicToggle = () => {
           audioRef.current!.play().catch(console.error);
         }
       });
+      setIsPlaying(true);
     }
-    setIsPlaying(!isPlaying);
   };
 
   return (
